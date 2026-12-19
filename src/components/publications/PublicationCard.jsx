@@ -29,9 +29,15 @@ export default function PublicationCard({ pub, index = 0 }) {
         <p className={styles.title}>{pub.title}</p>
         <p className={styles.citation}>
           <em className={styles.journal}>{pub.journal}</em>
-          {', '}
-          <em>{pub.volume}</em>
-          {`(${pub.issue}), ${pub.pages}.`}
+          {pub.volume ? (
+            <>
+              {', '}
+              <em>{pub.volume}</em>
+              {`(${pub.issue}), ${pub.pages}.`}
+            </>
+          ) : (
+            '. Advance online publication.'
+          )}
         </p>
         <a
           href={`https://doi.org/${pub.doi}`}

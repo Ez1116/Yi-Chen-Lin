@@ -1,4 +1,12 @@
-export const publications = [
+export const doctoralPublications = [
+  {
+    id: 4,
+    year: 2026,
+    authors: 'Lin, Y.-C., Sui, C.-J., Chang, C.-Y., & Yeh, T.-K.',
+    title: 'Computer simulation–based learning environments for complex systems: A systematic review',
+    journal: 'Review of Educational Research',
+    doi: '10.3102/00346543261510072',
+  },
   {
     id: 3,
     year: 2025,
@@ -10,6 +18,9 @@ export const publications = [
     pages: '2719–2743',
     doi: '10.1080/09500693.2025.2537143',
   },
+];
+
+export const mastersPublications = [
   {
     id: 2,
     year: 2023,

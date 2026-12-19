@@ -1,9 +1,16 @@
-import { publications } from '../../data/publications';
+import { doctoralPublications, mastersPublications } from '../../data/publications';
 import PublicationCard from '../publications/PublicationCard';
 import Footer from '../layout/Footer';
 import styles from './PublicationsPage.module.css';
 
+const sections = [
+  { heading: 'Doctoral Research', items: doctoralPublications },
+  { heading: "Master's Research", items: mastersPublications },
+];
+
 export default function PublicationsPage({ isActive, isSlidingOut }) {
+  let index = 0;
+
   return (
     <div
       className={[
@@ -17,8 +24,13 @@ export default function PublicationsPage({ isActive, isSlidingOut }) {
         <p className={styles.pageSubtitle}>
           Peer-reviewed research in science and environmental education
         </p>
-        {publications.map((pub, index) => (
-          <PublicationCard key={pub.id} pub={pub} index={index} />
+        {sections.map(({ heading, items }) => (
+          <section key={heading} className={styles.section}>
+            <h2 className={styles.sectionHeading}>{heading}</h2>
+            {items.map((pub) => (
+              <PublicationCard key={pub.id} pub={pub} index={index++} />
+            ))}
+          </section>
         ))}
       </div>
       <Footer />

@@ -48,6 +48,20 @@
   margin: 0 0 36px 0;
 }
 
+.section + .section {
+  margin-top: 48px;
+}
+
+.sectionHeading {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin: 0 0 20px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
 @media (max-width: 768px) {
   .page {
     padding: 88px 20px 160px;
