@@ -1,10 +1,8 @@
 .typingContainer {
-  display: grid;
   margin: 4px 0 8px;
 }
 
 .mainText {
-  grid-area: 1 / 1;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.8;
@@ -12,6 +10,6 @@
   margin: 0;
 }
 
-.placeholder {
-  visibility: hidden;
+.untyped {
+  opacity: 0;
 }

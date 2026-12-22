@@ -7,7 +7,6 @@
   padding: 144px 40px 160px;
   box-sizing: border-box;
   opacity: 0;
-  transform: translateX(30px);
   pointer-events: none;
   visibility: hidden;
   display: flex;
@@ -23,16 +22,14 @@
 
 .page.active {
   opacity: 1;
-  transform: translateX(0);
   pointer-events: auto;
   visibility: visible;
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition: opacity 0.6s ease;
 }
 
 .page.slidingOut {
   opacity: 0;
-  transform: translateX(-30px);
-  transition: opacity 0.3s ease-in, transform 0.3s ease-in;
+  transition: opacity 0.25s ease;
 }
 
 .contentContainer {

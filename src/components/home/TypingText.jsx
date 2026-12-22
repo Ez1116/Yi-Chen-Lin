@@ -4,20 +4,30 @@ import styles from './TypingText.module.css';
 const FULL_TEXT =
   'Science education researcher from Taiwan. I\u2019m interested in scientific inquiry, systems thinking, digital learning, and marine education.';
 
+// The full text is always laid out and the untyped part is transparent,
+// so words never jump to the next line while typing.
+function Text({ typedLength }) {
+  return (
+    <>
+      {FULL_TEXT.slice(0, typedLength)}
+      <span className={styles.untyped}>{FULL_TEXT.slice(typedLength)}</span>
+    </>
+  );
+}
+
 function AnimatedText({ isAnimating, onComplete }) {
-  return useTypingAnimation(FULL_TEXT, isAnimating, onComplete);
+  const typed = useTypingAnimation(FULL_TEXT, isAnimating, onComplete);
+  return <Text typedLength={typed.length} />;
 }
 
 export default function TypingText({ isStarted, isAnimating, onComplete }) {
   return (
     <div className={styles.typingContainer}>
-      {/* Invisible full text reserves the space so the hero doesn't shift while typing */}
-      <p className={`${styles.mainText} ${styles.placeholder}`} aria-hidden="true">
-        {FULL_TEXT}
-      </p>
       <p className={styles.mainText}>
-        {isStarted && (
+        {isStarted ? (
           <AnimatedText isAnimating={isAnimating} onComplete={onComplete} />
+        ) : (
+          <Text typedLength={0} />
         )}
       </p>
     </div>

@@ -4,26 +4,32 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  transition: background-color 0.3s ease;
 }
 
-/* Darkens the top of the photo so the links stay readable */
-.header::before {
+/* ::before keeps the links readable over the photo; ::after fades in once
+   content scrolls underneath. Both end in a soft edge. */
+.header::before,
+.header::after {
   content: '';
   position: absolute;
   inset: 0 0 -48px;
   z-index: -1;
-  background: linear-gradient(rgb(var(--overlay-rgb) / 0.85), rgb(var(--overlay-rgb) / 0.6) 50%, transparent);
   pointer-events: none;
 }
 
-.header.scrolled::before {
-  display: none;
+.header::before {
+  background: linear-gradient(rgb(var(--overlay-rgb) / 0.85), rgb(var(--overlay-rgb) / 0.6) 50%, transparent);
 }
 
-/* Solid once content scrolls underneath */
-.header.scrolled {
-  background: var(--color-backdrop);
+.header::after {
+  bottom: -28px;
+  background: linear-gradient(var(--color-backdrop) 62%, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.header.scrolled::after {
+  opacity: 1;
 }
 
 .navBar {
@@ -49,6 +55,7 @@
   font-family: var(--font-serif);
   font-size: 0.875rem;
   font-weight: 400;
+  transition: border-color 0.3s ease;
 }
 
 .navBtn:hover,

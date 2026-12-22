@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import styles from './NavBar.module.css';
 
 export default function NavBar() {
-  const { currentPage, navigateTo } = useApp();
+  const { targetPage, navigateTo } = useApp();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -18,30 +18,30 @@ export default function NavBar() {
       <nav className={styles.navBar} aria-label="Main navigation">
         <div className={styles.navLinks}>
           <button
-            className={`${styles.navBtn} ${currentPage === 'home' ? styles.active : ''}`}
+            className={`${styles.navBtn} ${targetPage === 'home' ? styles.active : ''}`}
             onClick={() => navigateTo('home')}
-            aria-current={currentPage === 'home' ? 'page' : undefined}
+            aria-current={targetPage === 'home' ? 'page' : undefined}
           >
             Home
           </button>
           <button
-            className={`${styles.navBtn} ${currentPage === 'publications' ? styles.active : ''}`}
+            className={`${styles.navBtn} ${targetPage === 'publications' ? styles.active : ''}`}
             onClick={() => navigateTo('publications')}
-            aria-current={currentPage === 'publications' ? 'page' : undefined}
+            aria-current={targetPage === 'publications' ? 'page' : undefined}
           >
             Publication
           </button>
           <button
-            className={`${styles.navBtn} ${currentPage === 'activity' ? styles.active : ''}`}
+            className={`${styles.navBtn} ${targetPage === 'activity' ? styles.active : ''}`}
             onClick={() => navigateTo('activity')}
-            aria-current={currentPage === 'activity' ? 'page' : undefined}
+            aria-current={targetPage === 'activity' ? 'page' : undefined}
           >
             Activity
           </button>
           <button
-            className={`${styles.navBtn} ${currentPage === 'developer' ? styles.active : ''}`}
+            className={`${styles.navBtn} ${targetPage === 'developer' ? styles.active : ''}`}
             onClick={() => navigateTo('developer')}
-            aria-current={currentPage === 'developer' ? 'page' : undefined}
+            aria-current={targetPage === 'developer' ? 'page' : undefined}
           >
             Resource
           </button>

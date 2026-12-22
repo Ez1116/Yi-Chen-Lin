@@ -9,6 +9,8 @@ import ActivityPage from './components/pages/ActivityPage';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  // Set at click time, so the background and nav change along with the content
+  const [targetPage, setTargetPage] = useState('home');
   const [slidingOutPage, setSlidingOutPage] = useState(null);
   const isTransitioningRef = useRef(false);
 
@@ -16,6 +18,7 @@ export default function App() {
     if (pageName === currentPage || isTransitioningRef.current) return;
 
     isTransitioningRef.current = true;
+    setTargetPage(pageName);
     setSlidingOutPage(currentPage);
 
     setTimeout(() => {
@@ -23,11 +26,11 @@ export default function App() {
       setSlidingOutPage(null);
       isTransitioningRef.current = false;
       window.scrollTo(0, 0);
-    }, 300);
+    }, 250);
   };
 
   return (
-    <AppContext.Provider value={{ currentPage, navigateTo }}>
+    <AppContext.Provider value={{ currentPage, targetPage, navigateTo }}>
       <PageBackground />
       <NavBar />
       <HomePage

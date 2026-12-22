@@ -23,6 +23,13 @@
   --font-serif:  'Merriweather', Georgia, serif;
 }
 
+html {
+  /* Always reserve the scrollbar's width, so the photo and text don't shift
+     between pages that scroll and pages that don't */
+  scrollbar-gutter: stable;
+  scrollbar-color: rgba(255, 255, 255, 0.4) var(--color-backdrop);
+}
+
 body {
   margin: 0;
   padding: 0;

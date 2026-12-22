@@ -45,6 +45,15 @@
   line-height: 1.7;
 }
 
+.reveal {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.visible {
+  opacity: 1;
+}
+
 @media (max-width: 640px) {
   .timelineItem {
     grid-template-columns: 1fr;

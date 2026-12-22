@@ -7,7 +7,7 @@ export default function HeroSection({ shouldAnimate }) {
   // phase 0: all hidden
   // phase 1: hero header (name + position) visible
   // phase 3: typing started
-  // phase 4: bottom section (email) + timeline visible
+  // phase 4: email visible
   const [phase, setPhase] = useState(shouldAnimate ? 0 : 4);
   const timersRef = useRef([]);
 
@@ -34,8 +34,7 @@ export default function HeroSection({ shouldAnimate }) {
   }, [shouldAnimate]);
 
   const handleTypingComplete = () => {
-    const t = setTimeout(() => setPhase(4), 600);
-    timersRef.current.push(t);
+    setPhase(4);
   };
 
   return (
@@ -60,7 +59,7 @@ export default function HeroSection({ shouldAnimate }) {
         </div>
       </div>
 
-      <Timeline isVisible={phase >= 4} />
+      <Timeline />
     </div>
   );
 }

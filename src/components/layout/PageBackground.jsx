@@ -1,31 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import styles from './PageBackground.module.css';
 
 const PAGES = ['home', 'publications', 'activity', 'developer'];
 
 export default function PageBackground() {
-  const { currentPage } = useApp();
+  const { currentPage, targetPage } = useApp();
   const [preloadAll, setPreloadAll] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const dimRef = useRef(null);
 
   // Fetch the other pages' photos only after the first one has loaded.
   useEffect(() => {
-    if (currentPage !== 'home') setPreloadAll(true);
-  }, [currentPage]);
+    if (targetPage !== 'home') setPreloadAll(true);
+  }, [targetPage]);
 
+  // Home only: the portrait darkens in step with the scroll position.
+  // While leaving Home the last value is kept, so the photo doesn't flash bright.
   useEffect(() => {
-    const handleScroll = () =>
-      setIsScrolled(window.scrollY > window.innerHeight * 0.25);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    if (targetPage !== 'home') return;
+    const update = () => {
+      const progress =
+        currentPage === 'home' ? window.scrollY / (window.innerHeight * 0.7) : 0;
+      dimRef.current.style.opacity = Math.min(Math.max(progress, 0), 1);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [currentPage, targetPage]);
 
   return (
     <div className={styles.background} aria-hidden="true">
       {PAGES.map((page) => {
-        const isActive = page === currentPage;
+        const isActive = page === targetPage;
         return (
           <div
             key={page}
@@ -44,15 +50,10 @@ export default function PageBackground() {
               />
             )}
             <div className={styles.overlay} />
+            {page === 'home' && <div ref={dimRef} className={styles.scrollDim} />}
           </div>
         );
       })}
-      {/* Home only: dims the portrait once the timeline scrolls over it */}
-      <div
-        className={`${styles.scrollDim} ${
-          currentPage === 'home' && isScrolled ? styles.dimmed : ''
-        }`}
-      />
     </div>
   );
 }

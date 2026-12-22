@@ -1,14 +1,13 @@
 import { useReveal } from '../../hooks/useReveal';
 import styles from './TimelineItem.module.css';
 
-export default function TimelineItem({ item, index = 0 }) {
+export default function TimelineItem({ item }) {
   const { ref, isVisible } = useReveal();
 
   return (
     <div
       ref={ref}
       className={`${styles.timelineItem} ${styles.reveal} ${isVisible ? styles.visible : ''}`}
-      style={{ transitionDelay: `${index * 80}ms` }}
     >
       <div className={styles.date}>{item.date}</div>
       <div className={styles.content}>

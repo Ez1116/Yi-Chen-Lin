@@ -1,22 +1,6 @@
 .timelineSection {
   max-width: 900px;
   margin: 0 auto;
-  opacity: 0;
-}
-
-.timelineSection.visible {
-  animation: fadeIn 0.8s ease-out forwards;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .sectionTitle {
