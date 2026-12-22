@@ -1,12 +1,17 @@
 .typingContainer {
-  min-height: 3.2rem;
+  display: grid;
   margin: 4px 0 8px;
 }
 
 .mainText {
+  grid-area: 1 / 1;
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.7;
-  color: var(--color-text-muted);
+  line-height: 1.8;
+  color: var(--color-on-photo-muted);
   margin: 0;
+}
+
+.placeholder {
+  visibility: hidden;
 }

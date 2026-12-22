@@ -12,16 +12,23 @@
   --color-text:          #0D3B66;
   --color-text-muted:    #4A6A82;
   --color-accent:        #C0392B;
-  --font-serif:  'Lora', Georgia, serif;
-  --font-sans:   'Inter', system-ui, sans-serif;
+
+  /* Text and lines placed directly on the background photos */
+  --overlay-rgb:         8 28 48;
+  --color-backdrop:      #081C30;
+  --color-on-photo:       #FFFFFF;
+  --color-on-photo-muted: rgba(255, 255, 255, 0.86);
+  --color-on-photo-line:  rgba(255, 255, 255, 0.28);
+
+  --font-serif:  'Merriweather', Georgia, serif;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background: var(--color-bg);
+  background: var(--color-backdrop);
   color: var(--color-text);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
@@ -30,10 +37,12 @@ body {
 #root {
   min-height: 100vh;
   position: relative;
+  overflow-x: clip;
 }
 
 h1, h2, h3 {
   font-family: var(--font-serif);
+  font-weight: 400;
 }
 
 @keyframes fadeIn {

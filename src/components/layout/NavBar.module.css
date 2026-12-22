@@ -3,65 +3,76 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 64px;
-  background: rgba(250, 251, 252, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
   z-index: 1000;
+  transition: background-color 0.3s ease;
+}
+
+/* Darkens the top of the photo so the links stay readable */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -48px;
+  z-index: -1;
+  background: linear-gradient(rgb(var(--overlay-rgb) / 0.85), rgb(var(--overlay-rgb) / 0.6) 50%, transparent);
+  pointer-events: none;
+}
+
+.header.scrolled::before {
+  display: none;
+}
+
+/* Solid once content scrolls underneath */
+.header.scrolled {
+  background: var(--color-backdrop);
 }
 
 .navBar {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  height: 100%;
+  padding: 16px 40px;
   display: flex;
-  align-items: center;
   justify-content: flex-end;
-  padding: 0 40px;
 }
 
 .navLinks {
   display: flex;
-  gap: 4px;
+  gap: 32px;
 }
 
 .navBtn {
-  background: transparent;
+  background: none;
   border: none;
-  color: var(--color-text-muted);
+  border-bottom: 1px solid transparent;
+  padding: 8px 0 5px;
+  color: var(--color-on-photo);
   cursor: pointer;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-family: var(--font-sans);
-  transition: color 0.2s ease, background-color 0.2s ease;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
-.navBtn:hover {
-  color: var(--color-primary);
-  background: var(--color-primary-light);
-}
-
+.navBtn:hover,
 .navBtn.active {
-  color: var(--color-primary);
-  font-weight: 600;
-  background: var(--color-primary-light);
+  border-bottom-color: currentColor;
 }
 
 .navBtn:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-on-photo);
+  outline-offset: 4px;
 }
 
 @media (max-width: 768px) {
   .navBar {
-    padding: 0 20px;
+    padding: 10px 20px;
+  }
+
+  .navLinks {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .navBtn {
-    padding: 6px 10px;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
 }

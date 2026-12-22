@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { AppContext } from './context/AppContext';
 import NavBar from './components/layout/NavBar';
+import PageBackground from './components/layout/PageBackground';
 import HomePage from './components/pages/HomePage';
 import DeveloperPage from './components/pages/DeveloperPage';
 import PublicationsPage from './components/pages/PublicationsPage';
@@ -27,6 +28,7 @@ export default function App() {
 
   return (
     <AppContext.Provider value={{ currentPage, navigateTo }}>
+      <PageBackground />
       <NavBar />
       <HomePage
         isActive={currentPage === 'home'}

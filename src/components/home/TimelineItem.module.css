@@ -1,47 +1,35 @@
 .timelineItem {
   display: grid;
-  grid-template-columns: 140px 1fr;
+  grid-template-columns: 180px 1fr;
   gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--color-on-photo-line);
 }
 
 .date {
   font-size: 0.8125rem;
-  color: var(--color-text-muted);
-  font-weight: 500;
-  text-align: right;
+  color: var(--color-on-photo-muted);
+  font-weight: 400;
   padding-top: 3px;
   line-height: 1.4;
 }
 
 .content {
-  padding-left: 20px;
-  border-left: 2px solid var(--color-border);
-  position: relative;
-}
-
-.content::before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: 6px;
-  width: 8px;
-  height: 8px;
-  background: var(--color-primary);
-  border-radius: 50%;
-  border: 2px solid var(--color-bg);
+  min-width: 0;
 }
 
 .title {
   font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-on-photo);
   margin: 0 0 4px 0;
 }
 
 .company {
   font-size: 0.9rem;
-  color: var(--color-text-muted);
+  color: var(--color-on-photo-muted);
   margin: 0 0 8px 0;
 }
 
@@ -53,29 +41,8 @@
 
 .details li {
   font-size: 0.875rem;
-  color: var(--color-text-muted);
+  color: var(--color-on-photo-muted);
   line-height: 1.7;
-  padding-left: 16px;
-  position: relative;
-  margin-bottom: 2px;
-}
-
-.details li::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: var(--color-border);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 @media (max-width: 640px) {
@@ -87,9 +54,5 @@
   .date {
     text-align: left;
     font-size: 0.8125rem;
-  }
-
-  .content {
-    padding-left: 16px;
   }
 }
