@@ -34,9 +34,11 @@ export default function PageBackground() {
             {(isActive || preloadAll) && (
               <img
                 className={styles.photo}
-                srcSet={`/backgrounds/${page}-1200.webp 1200w, /backgrounds/${page}-2200.webp 2200w`}
-                sizes="max(100vw, 150vh)"
-                src={`/backgrounds/${page}-2200.webp`}
+                srcSet={[1600, 2880, 3840]
+                  .map((w) => `/backgrounds/${page}-${w}.webp ${w}w`)
+                  .join(', ')}
+                sizes="(max-width: 900px) 100vh, max(100vw, 150vh)"
+                src={`/backgrounds/${page}-2880.webp`}
                 alt=""
                 onLoad={() => setPreloadAll(true)}
               />
