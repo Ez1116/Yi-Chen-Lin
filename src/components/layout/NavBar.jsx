@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { pages } from '../../data/pages';
 import styles from './NavBar.module.css';
 
 export default function NavBar() {
@@ -17,34 +18,16 @@ export default function NavBar() {
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
       <nav className={styles.navBar} aria-label="Main navigation">
         <div className={styles.navLinks}>
-          <button
-            className={`${styles.navBtn} ${targetPage === 'home' ? styles.active : ''}`}
-            onClick={() => navigateTo('home')}
-            aria-current={targetPage === 'home' ? 'page' : undefined}
-          >
-            Home
-          </button>
-          <button
-            className={`${styles.navBtn} ${targetPage === 'publications' ? styles.active : ''}`}
-            onClick={() => navigateTo('publications')}
-            aria-current={targetPage === 'publications' ? 'page' : undefined}
-          >
-            Publication
-          </button>
-          <button
-            className={`${styles.navBtn} ${targetPage === 'activity' ? styles.active : ''}`}
-            onClick={() => navigateTo('activity')}
-            aria-current={targetPage === 'activity' ? 'page' : undefined}
-          >
-            Activity
-          </button>
-          <button
-            className={`${styles.navBtn} ${targetPage === 'developer' ? styles.active : ''}`}
-            onClick={() => navigateTo('developer')}
-            aria-current={targetPage === 'developer' ? 'page' : undefined}
-          >
-            Resource
-          </button>
+          {pages.map(({ id, label }) => (
+            <button
+              key={id}
+              className={`${styles.navBtn} ${targetPage === id ? styles.active : ''}`}
+              onClick={() => navigateTo(id)}
+              aria-current={targetPage === id ? 'page' : undefined}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </nav>
     </header>

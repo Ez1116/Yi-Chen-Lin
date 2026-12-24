@@ -24,6 +24,8 @@
 }
 
 html {
+  /* Sideways swipes change pages here, not the browser history */
+  overscroll-behavior-x: none;
   /* Always reserve the scrollbar's width, so the photo and text don't shift
      between pages that scroll and pages that don't */
   scrollbar-gutter: stable;

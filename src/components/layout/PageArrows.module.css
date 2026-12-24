@@ -1,0 +1,60 @@
+/* Only for devices with a mouse or trackpad; touch screens swipe instead. */
+.arrow {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow {
+    position: fixed;
+    top: 50%;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* As wide as the page's side padding, so it never covers the text */
+    width: 40px;
+    height: 50vh;
+    padding: 0;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--color-on-photo);
+    cursor: pointer;
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+  }
+
+  .arrow:hover,
+  .arrow:focus-visible {
+    opacity: 1;
+  }
+
+  .arrow:focus-visible {
+    outline: 2px solid var(--color-on-photo);
+    outline-offset: -4px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1400px) {
+  .arrow {
+    width: 88px;
+  }
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

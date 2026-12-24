@@ -84,3 +84,10 @@
     );
   }
 }
+
+/* A fade is not movement, so it stays for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .layer.active {
+    transition-duration: 0.8s !important;
+  }
+}

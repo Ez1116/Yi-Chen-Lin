@@ -71,3 +71,14 @@
     padding: 116px 20px 180px;
   }
 }
+
+/* Reduced motion drops the sideways movement but keeps the gentle fade */
+@media (prefers-reduced-motion: reduce) {
+  .page.active {
+    transition-duration: 0.6s !important;
+  }
+
+  .page.slidingOut {
+    transition-duration: 0.25s !important;
+  }
+}

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { pages } from '../../data/pages';
 import styles from './PageBackground.module.css';
-
-const PAGES = ['home', 'publications', 'activity', 'developer'];
 
 export default function PageBackground() {
   const { currentPage, targetPage } = useApp();
@@ -30,7 +29,7 @@ export default function PageBackground() {
 
   return (
     <div className={styles.background} aria-hidden="true">
-      {PAGES.map((page) => {
+      {pages.map(({ id: page }) => {
         const isActive = page === targetPage;
         return (
           <div
@@ -46,7 +45,11 @@ export default function PageBackground() {
                 sizes="(max-width: 900px) 100vh, max(100vw, 150vh)"
                 src={`/backgrounds/${page}-2880.webp`}
                 alt=""
-                onLoad={() => setPreloadAll(true)}
+                onLoad={(e) => {
+                  setPreloadAll(true);
+                  // Unpack the photo now, not in the middle of a page change
+                  e.currentTarget.decode().catch(() => {});
+                }}
               />
             )}
             <div className={styles.overlay} />
