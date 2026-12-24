@@ -82,7 +82,7 @@
   outline-offset: 2px;
 }
 
-.fotoLink {
+.iconLink {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -93,16 +93,16 @@
   transition: color 0.2s ease;
 }
 
-.fotoLink:hover {
+.iconLink:hover {
   color: var(--color-primary-light);
 }
 
-.fotoLink:focus-visible {
+.iconLink:focus-visible {
   outline: 2px solid var(--color-primary-light);
   outline-offset: 2px;
 }
 
-.fotoIcon {
+.icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -133,5 +133,12 @@
 
   .name {
     margin-bottom: 12px;
+  }
+}
+
+/* Keeps email, ORCID and Foto on one line on most phones */
+@media (max-width: 480px) {
+  .bottomSection {
+    column-gap: 14px;
   }
 }
